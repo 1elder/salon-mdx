@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salon MDX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+
+<style>
+  :root{
+    --paper:#F7F1EB; --paper2:#EEE3DA; --card:#FFFFFF; --ink:#2A2320; --ink-soft:#5E534C; --muted:#9E9089;
+    --rose:#B76E79; --rose-deep:#98545F; --gold:#C29A46; --plum:#6E4A55;
+    --line:rgba(42,35,32,.14); --line-strong:rgba(42,35,32,.24);
+    --display:"Cormorant Garamond",Georgia,serif; --body:"Jost",system-ui,sans-serif;
+    --wrap:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper); color:var(--ink); font-family:var(--body); font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased; overflow-x:hidden; font-weight:400}
+  .wrap{max-width:var(--wrap); margin:0 auto; padding:0 28px}
+  a{color:inherit; text-decoration:none}
+  h1,h2,h3{font-family:var(--display); font-weight:600; line-height:1.05; letter-spacing:.005em; text-wrap:balance}
+  .eyebrow{font-family:var(--body); font-weight:500; font-size:12px; letter-spacing:.28em; text-transform:uppercase; color:var(--rose)}
+  .num{font-variant-numeric:tabular-nums}
+  .btn{font-family:var(--body); font-weight:500; font-size:14px; letter-spacing:.12em; text-transform:uppercase; padding:13px 26px; border-radius:2px; cursor:pointer; border:1px solid transparent; transition:transform .18s ease, background .18s ease, color .18s ease; display:inline-flex; align-items:center; gap:8px}
+  .btn-rose{background:var(--rose); color:#fff} .btn-rose:hover{background:var(--rose-deep)}
+  .btn-out{border-color:var(--ink); color:var(--ink)} .btn-out:hover{background:var(--ink); color:var(--paper)}
+
+  header{position:sticky; top:0; z-index:100; background:color-mix(in srgb,var(--paper) 92%,transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+  nav{display:flex; align-items:center; justify-content:space-between; height:78px; gap:16px}
+  .brand{font-family:var(--display); font-weight:600; font-size:27px; letter-spacing:.04em}
+  .brand b{color:var(--rose); font-weight:600}
+  .navlinks{display:flex; gap:30px; font-size:13px; font-weight:500; letter-spacing:.1em; text-transform:uppercase}
+  .navlinks a{color:var(--ink-soft)} .navlinks a:hover{color:var(--rose)}
+  .nav-cta{display:flex; gap:12px; align-items:center}
+
+  .hero{position:relative; overflow:hidden; padding:clamp(56px,9vw,120px) 0 clamp(48px,7vw,90px)}
+  .hero::before{content:""; position:absolute; right:-14vw; top:-12vw; width:58vw; height:58vw; max-width:640px; max-height:640px; border-radius:50%; background:radial-gradient(circle,rgba(183,110,121,.16),transparent 62%); z-index:0}
+  .hero-in{position:relative; z-index:2; max-width:19ch}
+  .hero .eyebrow{margin-bottom:20px}
+  .hero h1{font-size:clamp(52px,9vw,120px); font-weight:500; line-height:1}
+  .hero h1 em{font-style:italic; color:var(--rose)}
+  .hero .lede{font-family:var(--body); margin:24px 0 0; max-width:46ch; font-size:clamp(16px,1.4vw,19px); color:var(--ink-soft)}
+  .praise{display:flex; align-items:center; gap:11px; margin:22px 0 32px; font-size:13.5px; letter-spacing:.04em; color:var(--ink-soft)}
+  .praise .st{color:var(--gold); letter-spacing:3px}
+  .hero-cta{display:flex; gap:14px; flex-wrap:wrap}
+
+  .rule{border-top:1px solid var(--line)}
+  section{padding:clamp(58px,8vw,104px) 0}
+  .sh{margin-bottom:44px; text-align:center}
+  .sh h2{font-size:clamp(34px,5.5vw,64px); font-weight:500} .sh h2 em{font-style:italic; color:var(--rose)}
+  .sh p{color:var(--ink-soft); max-width:46ch; margin:12px auto 0}
+
+  /* services */
+  .svc-list{max-width:760px; margin:0 auto}
+  .svc{display:grid; grid-template-columns:1fr auto; gap:8px 20px; padding:20px 0; border-bottom:1px solid var(--line); align-items:baseline}
+  .svc .nm{font-family:var(--display); font-size:25px; font-weight:600}
+  .svc:hover .nm{color:var(--rose)}
+  .svc .pr{font-family:var(--body); font-weight:500; font-size:16px; color:var(--rose); letter-spacing:.02em}
+  .svc .ds{grid-column:1/-1; font-size:14px; color:var(--ink-soft)}
+
+  .band{background:var(--plum); color:#fff; text-align:center}
+  .band h2{font-size:clamp(30px,4.4vw,50px); font-weight:500; max-width:20ch; margin:12px auto 0} .band h2 em{font-style:italic; color:#E7C7CE}
+  .band p{color:#E4D3D8; max-width:50ch; margin:16px auto 0}
+  .band .hero-cta{justify-content:center; margin-top:28px}
+  .band .btn-out{border-color:#fff; color:#fff} .band .btn-out:hover{background:#fff; color:var(--plum)}
+
+  .gal{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+  .gt{aspect-ratio:3/4; border-radius:3px; overflow:hidden; position:relative; display:flex; align-items:end; padding:18px; border:1px solid var(--line)}
+  .gt:nth-child(1){background:linear-gradient(160deg,#C99BA2,#6E4A55)}
+  .gt:nth-child(2){background:linear-gradient(160deg,#D8B25A,#8a6a1e)}
+  .gt:nth-child(3){background:linear-gradient(160deg,#8E6B72,#3f2a30)}
+  .gt:nth-child(4){background:linear-gradient(160deg,#B76E79,#7a3f48)}
+  .gt span{font-family:var(--display); font-style:italic; font-size:20px; color:#fff; position:relative; z-index:2; text-shadow:0 2px 10px rgba(0,0,0,.4)}
+  .gt::after{content:""; position:absolute; inset:0; background:linear-gradient(transparent 50%,rgba(0,0,0,.4))}
+
+  .about{display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center}
+  .about .bq{font-family:var(--display); font-style:italic; font-size:clamp(26px,3.4vw,42px); line-height:1.24; font-weight:500}
+  .about .bq b{font-style:normal; color:var(--rose)}
+  .about p{color:var(--ink-soft); margin-top:18px}
+
+  .reviews{background:var(--paper2)}
+  .rg{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
+  .rev{background:var(--card); border:1px solid var(--line); border-radius:3px; padding:30px}
+  .rev .st{color:var(--gold); letter-spacing:2px; font-size:14px}
+  .rev p{font-family:var(--display); font-style:italic; font-size:19px; line-height:1.4; margin:14px 0 16px}
+  .rev .who{font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+
+  .visit{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:stretch}
+  .visit h2{font-size:clamp(32px,4.6vw,56px); font-weight:500}
+  .rows{margin-top:26px; border-top:1px solid var(--line)}
+  .row{display:flex; justify-content:space-between; gap:18px; padding:15px 0; border-bottom:1px solid var(--line); font-size:15px}
+  .row .k{font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+  .row .v{text-align:right}
+  .map{border-radius:3px; border:1px solid var(--line); min-height:340px; position:relative; overflow:hidden; background:radial-gradient(circle at 34% 30%,#EFE0E2,#EEE3DA)}
+  .map .gl{position:absolute; inset:0; opacity:.5; background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px); background-size:44px 44px}
+  .pin2{position:absolute; left:50%; top:50%; transform:translate(-50%,-100%); text-align:center}
+  .pin2 .d{width:18px; height:18px; border-radius:50% 50% 50% 0; background:var(--rose); transform:rotate(-45deg); margin:0 auto; box-shadow:0 8px 18px rgba(0,0,0,.2)}
+  .pin2 .l{font-family:var(--display); font-style:italic; font-size:15px; margin-top:12px}
+
+  .final{text-align:center}
+  .final h2{font-size:clamp(40px,7vw,96px); font-weight:500} .final h2 em{font-style:italic; color:var(--rose)}
+  .final .hero-cta{justify-content:center; margin-top:28px}
+
+  footer{background:var(--ink); color:var(--paper); padding:52px 0 34px}
+  .foot{display:flex; justify-content:space-between; gap:28px; flex-wrap:wrap}
+  .foot .brand{font-size:28px; margin-bottom:10px; color:var(--paper)} .foot .brand b{color:var(--rose)}
+  .foot p{color:#B3A79F; font-size:14px; max-width:32ch}
+  .fc h4{font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:#C9BEB6; margin-bottom:12px}
+  .fc a,.fc div{display:block; color:#B3A79F; font-size:14px; margin-bottom:7px} .fc a:hover{color:var(--rose)}
+  .credit{margin-top:36px; padding-top:20px; border-top:1px solid rgba(247,241,235,.16); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12px; letter-spacing:.06em; color:#9E9089}
+  .credit a{color:var(--rose)}
+
+  .reveal{opacity:0; transform:translateY(20px); transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1; transform:none}
+  :focus-visible{outline:2px solid var(--rose); outline-offset:3px}
+  @media (max-width:860px){
+    .gal{grid-template-columns:repeat(2,1fr)} .rg{grid-template-columns:1fr}
+    .about,.visit{grid-template-columns:1fr; gap:30px} .navlinks{display:none}
+    nav{height:auto; min-height:62px; padding:10px 0}
+    .brand{font-size:23px; white-space:nowrap}
+    .nav-cta .btn-out{display:none} .nav-cta .btn{padding:11px 18px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+
+<header>
+  <nav class="wrap">
+    <a href="#" class="brand">Salon <b>MDX</b></a>
+    <div class="navlinks"><a href="#services">Services</a><a href="#work">Gallery</a><a href="#about">About</a><a href="#visit">Visit</a></div>
+    <div class="nav-cta"><a href="tel:6898082517" class="btn btn-out">(689) 808-2517</a><a href="#services" class="btn btn-rose">Book Now</a></div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-in">
+      <p class="eyebrow">Private Studio Salon · Downtown Orlando</p>
+      <h1>Your best hair, <em>every visit.</em></h1>
+      <p class="lede">A private-suite salon experience — precision cuts, color, and styling with one-on-one attention. No crowds, no rush, just you in the chair.</p>
+      <div class="praise"><span class="st">★★★★★</span><span>By appointment · Downtown suites</span></div>
+      <div class="hero-cta"><a href="#services" class="btn btn-rose">Book an Appointment</a><a href="#work" class="btn btn-out">View Gallery</a></div>
+    </div>
+  </section>
+
+  <section id="services" class="rule">
+    <div class="wrap">
+      <div class="sh reveal"><p class="eyebrow">Services</p><h2>The <em>menu</em></h2><p>Every service finished with a style. Consultations always included.</p></div>
+      <div class="svc-list reveal">
+        <div class="svc"><span class="nm">Cut &amp; Style</span><span class="pr">$55+</span><span class="ds">Precision cut tailored to you, blow-dry &amp; style included.</span></div>
+        <div class="svc"><span class="nm">Color / Gloss</span><span class="pr">$90+</span><span class="ds">Single-process color or a refreshing gloss for shine.</span></div>
+        <div class="svc"><span class="nm">Balayage / Highlights</span><span class="pr">$150+</span><span class="ds">Hand-painted, lived-in dimension made for you.</span></div>
+        <div class="svc"><span class="nm">Silk Press</span><span class="pr">$75+</span><span class="ds">Smooth, sleek, and swingy — heat-styled to perfection.</span></div>
+        <div class="svc"><span class="nm">Blowout</span><span class="pr">$45+</span><span class="ds">Wash, blow-dry, and a polished finish.</span></div>
+        <div class="svc"><span class="nm">Deep Conditioning</span><span class="pr">$30+</span><span class="ds">Restorative treatment add-on for healthy, happy hair.</span></div>
+      </div>
+      <p style="text-align:center; margin-top:26px; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)">Sample services &amp; pricing — your real menu drops right in.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap reveal">
+      <p class="eyebrow" style="color:#E7C7CE">Book in seconds</p>
+      <h2>Own your chair, <em>own your brand.</em></h2>
+      <p>Right now clients find you through a booking link or a Facebook page. A site of your own gets you on Google, shows off your work, and books appointments while you're behind the chair.</p>
+      <div class="hero-cta"><a href="#services" class="btn btn-rose">Book Now</a><a href="#visit" class="btn btn-out">Find the Suite</a></div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sh reveal"><p class="eyebrow">The Work</p><h2>Recent <em>looks</em></h2></div>
+      <div class="gal reveal">
+        <div class="gt"><span>Balayage</span></div><div class="gt"><span>Silk press</span></div>
+        <div class="gt"><span>Precision cut</span></div><div class="gt"><span>Color &amp; gloss</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about reveal">
+      <div><p class="eyebrow">About</p><p class="bq">One client at a time, <b>one perfect finish at a time.</b></p></div>
+      <div>
+        <p>Salon MDX is a private-suite salon in downtown Orlando, built around unhurried, one-on-one service. From a fresh cut to a full color transformation, you get the whole chair — and the whole focus.</p>
+        <p>Book your appointment and see the difference a private studio makes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews">
+    <div class="wrap">
+      <div class="sh reveal"><p class="eyebrow">Reviews</p><h2>Loved by <em>clients</em></h2></div>
+      <div class="rg reveal">
+        <div class="rev"><div class="st">★★★★★</div><p>&ldquo;The best hair experience I've had in Orlando — private, relaxed, and my color came out perfect.&rdquo;</p><div class="who">Client review</div></div>
+        <div class="rev"><div class="st">★★★★★</div><p>&ldquo;Finally a stylist who listens. My silk press lasted for weeks.&rdquo;</p><div class="who">Client review</div></div>
+        <div class="rev"><div class="st">★★★★★</div><p>&ldquo;Booking was easy and the suite is beautiful. My new go-to.&rdquo;</p><div class="who">Client review</div></div>
+      </div>
+      <p style="text-align:center; margin-top:20px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)">Sample reviews — live reviews would sync in.</p>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap visit">
+      <div class="reveal">
+        <p class="eyebrow">Visit</p>
+        <h2>Find the studio.</h2>
+        <div class="rows">
+          <div class="row"><span class="k">Location</span><span class="v">80 W Grant St, Ste 111<br>Orlando, FL 32806</span></div>
+          <div class="row"><span class="k">Phone</span><span class="v num">(689) 808-2517</span></div>
+          <div class="row"><span class="k">Booking</span><span class="v">By appointment</span></div>
+          <div class="row"><span class="k">Tue – Sat</span><span class="v num">9:00a – 6:00p</span></div>
+          <div class="row"><span class="k">Sun – Mon</span><span class="v">By request</span></div>
+        </div>
+        <div class="hero-cta" style="margin-top:28px"><a href="tel:6898082517" class="btn btn-rose">Book Now</a><a href="#" class="btn btn-out">Directions</a></div>
+      </div>
+      <div class="map reveal" role="img" aria-label="Map showing Salon MDX at 80 W Grant St, Orlando">
+        <div class="gl"></div><div class="pin2"><div class="d"></div><div class="l">Salon MDX</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final rule">
+    <div class="wrap reveal">
+      <p class="eyebrow">Your chair is ready</p>
+      <h2>Book your <em>appointment.</em></h2>
+      <div class="hero-cta"><a href="#services" class="btn btn-rose">Book Now</a><a href="tel:6898082517" class="btn btn-out">(689) 808-2517</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><div class="brand">Salon <b>MDX</b></div><p>A private-suite salon in downtown Orlando. By appointment.</p></div>
+      <div class="fc"><h4>Services</h4><a href="#services">Cut &amp; Style</a><a href="#services">Color</a><a href="#services">Silk Press</a></div>
+      <div class="fc"><h4>Visit</h4><div>80 W Grant St, Ste 111</div><div>Orlando, FL 32806</div><a href="tel:6898082517">(689) 808-2517</a></div>
+      <div class="fc"><h4>Hours</h4><div>Tue–Sat · 9–6</div><div>By appointment</div></div>
+    </div>
+    <div class="credit"><span>© <span id="yr"></span> Salon MDX</span><span>Site concept by <a href="#">Story Digital</a> · getstorydigital.com</span></div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
